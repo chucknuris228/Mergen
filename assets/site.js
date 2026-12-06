@@ -1,11 +1,13 @@
 var WA="77004312008";
-var L=(function(){try{return localStorage.getItem("ml")||"kz"}catch(e){return"kz"}})();
+var L=(function(){try{var s=localStorage.getItem("ml");if(s)return s}catch(e){}
+ var ls=(navigator.languages||[navigator.language||""]).map(function(x){return(x||"").toLowerCase()});
+ return ls.some(function(x){return x.indexOf("kk")==0||x.indexOf("kz")==0})?"kz":"ru"})();
 function $(i){return document.getElementById(i)}
 function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸"}
 function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 var I18N=[];
 function fitAll(){document.querySelectorAll(".fit").forEach(function(el){var box=el.parentNode;el.style.fontSize="100px";var w=el.getBoundingClientRect().width;if(!w)return;el.style.fontSize=(100*box.clientWidth/w*.995)+"px"})}
-var MQ={kz:["1 сағат — 2 500 ₸","Екеуге — 4 000 ₸","Абонемент — 15 000 ₸","Bala Mergen","Туған күн","Корпоратив","Гоголь 176","Сыйлық сертификаты"],ru:["1 час — 2 500 ₸","Вдвоём — 4 000 ₸","Абонемент — 15 000 ₸","Bala Mergen","Дни рождения","Корпоративы","Гоголя 176","Подарочные сертификаты"]};
+var MQ={kz:["Зейінді шыңдайды","Жаңалық: екі мекенжай — Гоголь 176а және Яссауи 176","Арқа мен иықты түзейді","Стресті басады","Жаңалық: Жаңа жылдық сыйлық сертификаттары","Ата-баба өнері","Балаларға шыдамдылық үйретеді","Достармен турнир"],ru:["Тренирует концентрацию","Новость: два адреса — Гоголя 176а и Яссауи 176","Выпрямляет спину и плечи","Снимает стресс","Новость: новогодние подарочные сертификаты","Искусство предков","Учит детей терпению","Турнир с друзьями"]};
 function setLang(l){L=l;try{localStorage.setItem("ml",l)}catch(e){}
  document.documentElement.lang=l=="kz"?"kk":"ru";
  I18N.forEach(function(e){e.innerHTML=l=="kz"?e.dataset.kz:(e.dataset.ruHtml||e.dataset.ru)});
