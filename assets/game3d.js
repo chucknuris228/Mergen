@@ -1,4 +1,4 @@
-import {makeWorld,frame,THREE,YC,R,ZA} from './bow.js?v=5';
+import {makeWorld,THREE,YC,R,ZA} from './bow.js?v=6';
 
 const box=document.getElementById('g3'),cv=document.getElementById('g3cv'),msg=document.getElementById('gmsg');
 const $=i=>document.getElementById(i);
@@ -16,7 +16,7 @@ const narrow=()=>box.clientWidth/box.clientHeight<1.1;
 let W=null,arrow=null,TX=0;
 function build(){
   TX=narrow()?52:76;
-  makeWorld(cv,TX).then(w=>{W=w;arrow=W.makeArrow();box.classList.add('ready');loop()}).catch(()=>box.classList.add('nogl'));
+  makeWorld(cv,TX,{trot:.18}).then(w=>{W=w;arrow=W.makeArrow();box.classList.add('ready');loop()}).catch(()=>box.classList.add('nogl'));
 }
 new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&!W&&!build.done){build.done=1;build()}},{rootMargin:'200px'}).observe(box);
 
@@ -29,7 +29,7 @@ function shoot(){
   const now=performance.now(),a=aim(now-t0);
   const [nx,ny]=rot(W.SX-DRAW,YC,a);
   const dir=[Math.cos(a),Math.sin(a)];
-  const s=(W.faceX+2.6-nx)/dir[0]-W.AL;   // nock travel until tip reaches the face
+  const s=(W.faceX+2.8-nx)/dir[0]-W.AL;   // nock travel until tip reaches the face
   const hitY=ny+dir[1]*(s+W.AL);
   const r=Math.abs(hitY-YC)/R;
   const pts=r<=.1?10:r<=.28?8:r<=.46?6:r<=.64?4:r<=.82?2:r<=1?1:0;
@@ -41,13 +41,19 @@ $('gagain').onclick=()=>{G.s=0;G.a=3;stuck.forEach(o=>W.scene.remove(o.m));stuck
 
 function land(f){
   const L=T[lang()];G.s+=f.pts;
-  if(f.pts){const m=W.makeArrow();m.position.set(f.nx+f.dir[0]*f.s,f.ny+f.dir[1]*f.s,ZA);m.rotation.z=Math.PI/2+f.a;stuck.push({m,t:performance.now(),a:f.a})}
+  if(f.pts){const m=W.makeArrow();const tx=f.nx+f.dir[0]*(f.s+W.AL),ty=f.ny+f.dir[1]*(f.s+W.AL);W.placeByTip(m,tx,ty,f.a);stuck.push({m,t:performance.now(),a:f.a,tx,ty})}
   say((f.pts?'+'+f.pts+' · ':'')+L.pts[f.pts>=10?4:f.pts>=8?3:f.pts>=4?2:f.pts>0?1:0]);
   if(G.a==0){if(G.s>G.b){G.b=G.s;try{localStorage.setItem('mb',G.b)}catch(e){}}setTimeout(()=>say(L.end+G.s+L.endT),900)}
   hud();
 }
+function gameCam(){const cv2=W.renderer.domElement,w=cv2.clientWidth,h=cv2.clientHeight;if(!w)return;
+  if(W._w!==w||W._h!==h){W.renderer.setSize(w,h,false);W._w=w;W._h=h}
+  const cam=W.cam,a=w/h,t=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),L=TX+34;
+  cam.aspect=a;cam.updateProjectionMatrix();
+  const d=Math.max(L*.95/(t*a),62/t),yaw=-.42,look=new THREE.Vector3(TX*.5-4,YC-1,ZA);
+  cam.up.set(0,1,0);cam.position.set(look.x+d*Math.sin(yaw),look.y+d*.13,look.z+d*Math.cos(yaw));cam.lookAt(look)}
 function loop(){requestAnimationFrame(loop);if(!visible||!W)return;
-  frame(W,-24,TX+14,0);
+  gameCam();
   const now=performance.now(),a=aim(now-t0);
   W.bow.rotation.z=0;W.bow.position.set(0,0,0);
   // rotate bow around grip
@@ -61,6 +67,6 @@ function loop(){requestAnimationFrame(loop);if(!visible||!W)return;
     if(f>=1){const fl=flying;flying=null;land(fl)}}
   else if(G.a>0){const [nx,ny]=rot(W.SX-sd,YC,a);arrow.visible=true;arrow.position.set(nx,ny,ZA);arrow.rotation.z=Math.PI/2+a}
   else arrow.visible=false;
-  stuck.forEach(o=>{const t=(now-o.t)/1000;o.m.rotation.z=Math.PI/2+o.a+Math.exp(-t*7)*Math.sin(t*38)*.05});
-  W.target.rotation.z=stuck.length?stuck.reduce((s,o)=>s+Math.exp(-(now-o.t)/1000*7)*Math.sin((now-o.t)/1000*30)*.02,0):0;
+  stuck.forEach(o=>{const t=(now-o.t)/1000;W.placeByTip(o.m,o.tx,o.ty,o.a+Math.exp(-t*6)*Math.sin(t*40)*.045)});
+  
   W.renderer.render(W.scene,W.cam)}
