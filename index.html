@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mergen Archery — дәстүрлі садақ ату, Алматы</title>
+<meta name="description" content="Mergen Archery — Алматыдағы дәстүрлі садақ ату клубы. Сағаттық тарифтер, абонементтер, Bala Mergen, туған күн мен корпоративтер. Онлайн жазылу.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140707;--bg2:#1e0b0b;--wine:#5a1313;--wine2:#7a1c1c;--gold:#d9a94e;--gold2:#f1d08a;--tx:#f5ece0;--mut:#c9b6a3;--line:rgba(217,169,78,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+header{position:sticky;top:0;z-index:20;background:rgba(20,7,7,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font:700 26px "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;color:var(--gold2)}
+.logo small{font-size:10px;letter-spacing:.45em;color:var(--gold);margin-top:3px}
+nav a{margin-left:22px;color:var(--mut);font-weight:600;font-size:14px}
+nav a:hover{color:var(--gold2)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:6px 10px;font:600 12px Manrope,sans-serif;cursor:pointer}
+.lang button.on{background:var(--gold);color:#2a0d0d}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a0d0d;font-weight:800;padding:13px 22px;border-radius:10px;border:0;cursor:pointer;font-size:15px;font-family:Manrope,sans-serif}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+header .btn{padding:9px 14px;font-size:14px}
+@media(max-width:860px){nav{display:none}}
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.55)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,7,7,.1) 30%,var(--bg) 96%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:60px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:6px 12px;border-radius:99px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font:700 clamp(40px,7vw,78px)/1.02 "Cormorant Garamond",Georgia,serif;margin:16px 0 14px;max-width:820px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{color:var(--mut);max-width:560px;font-size:18px;margin-bottom:26px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:14px}
+.facts b{display:block;color:var(--gold2);font:700 26px "Cormorant Garamond",Georgia,serif}
+section{padding:70px 0}
+.kicker{color:var(--gold);letter-spacing:.3em;font-size:12px;text-transform:uppercase;font-weight:700}
+h2{font:700 clamp(32px,4.4vw,48px)/1.08 "Cormorant Garamond",Georgia,serif;margin:8px 0 12px}
+.sub{color:var(--mut);max-width:640px;margin-bottom:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--bg2),#170808);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.price{font:700 44px "Cormorant Garamond",Georgia,serif;color:var(--gold2);line-height:1;margin:10px 0 6px}
+.price small{font-size:20px}
+.card h3{font-size:18px}
+.card p{color:var(--mut);font-size:14px}
+.card .pick{margin-top:16px;width:100%}
+.best{position:absolute;top:-11px;right:16px;background:var(--gold);color:#2a0d0d;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.06em}
+.note{margin-top:16px;color:var(--mut);font-size:13px}
+/* formats */
+.fmt{border-radius:16px;overflow:hidden;position:relative;min-height:300px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.fmt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.fmt div{position:relative;padding:20px}
+.fmt h3{font:700 26px "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.fmt p{color:#eadccc;font-size:14px}
+/* calc & booking */
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:14px 0 7px}
+label:first-of-type{margin-top:0}
+input,select{width:100%;background:#120606;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px;font:15px Manrope,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#120606;color:var(--tx);border-radius:10px;padding:9px 13px;cursor:pointer;font:600 14px Manrope,sans-serif}
+.chip.on{border-color:var(--gold);background:rgba(217,169,78,.15);color:var(--gold2)}
+.total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.total small{display:block;color:var(--mut);font-size:12px}
+.total b{font:700 38px "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* certificate */
+.cert{aspect-ratio:1.6/1;border-radius:18px;padding:26px;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 10%,#8a2424,transparent 60%),linear-gradient(135deg,#4b0f0f,#2a0808);border:1px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 6px rgba(217,169,78,.15);display:flex;flex-direction:column;justify-content:space-between}
+.cert::before{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(217,169,78,.28) 0 6px,transparent 6px 22px)}
+.cert .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.cert .sum{font:700 46px "Cormorant Garamond",Georgia,serif;color:var(--gold2);position:relative}
+.cert .to{font:700 30px "Cormorant Garamond",Georgia,serif;position:relative;min-height:38px}
+.cert .lbl{font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.cert .from{color:#e6d4bd;font-size:14px;position:relative}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}
+.info{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+.info img{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours span{color:var(--mut)}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::after{content:"+";float:right;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+@media(max-width:900px){.bowimg{display:none}}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><b>MERGEN</b><small>ARCHERY</small></a>
+  <nav><a href="#prices" data-ru="Цены">Бағалар</a><a href="#formats" data-ru="Форматы">Форматтар</a><a href="#cert" data-ru="Сертификат">Сертификат</a><a href="#where" data-ru="Как добраться">Мекенжай</a></nav>
+  <div class="right"><div class="lang"><button class="on" data-l="kz">ҚАЗ</button><button data-l="ru">РУС</button></div><a class="btn" href="#book" data-ru="Записаться">Жазылу</a></div>
+</div></header>
+
+<div class="hero">
+  <img src="img/t5.webp" alt="Mergen Archery залы">
+  <div class="wrap">
+    <span class="tag" data-ru="Традиционная стрельба из лука · Алматы">Дәстүрлі садақ ату · Алматы</span>
+    <h1 class="serif" data-ru-html="Почувствуй себя <em>мергеном</em>">Өзіңді <em>мерген</em> ретінде сезін</h1>
+    <p data-ru="Стрельба из традиционного лука с инструктором — для новичков, друзей, семей и команд. Первый выстрел уже через 10 минут.">Нұсқаушымен дәстүрлі садақ ату — жаңадан бастаушыларға, достарға, отбасы мен командаларға. Алғашқы оқ 10 минутта.</p>
+    <div class="btns"><a class="btn" href="#book" data-ru="Записаться онлайн">Онлайн жазылу</a><a class="btn ghost" href="#cert" data-ru="Подарить сертификат">Сертификат сыйлау</a></div>
+    <div class="facts"><div><b>2 500 ₸</b><span data-ru="час стрельбы">1 сағат ату</span></div><div><b>10:00–23:00</b><span data-ru="почти каждый день">күн сайын дерлік</span></div><div><b>6+</b><span data-ru="Bala Mergen для детей">Bala Mergen балаларға</span></div></div>
+  </div>
+</div>
+
+<section id="prices"><div class="wrap">
+  <div class="kicker" data-ru="Цены">Бағалар</div>
+  <h2 class="serif" data-ru="Тарифы и абонементы">Тарифтер мен абонементтер</h2>
+  <p class="sub" data-ru="Лук, стрелы и инструктаж уже включены. Просто приходите.">Садақ, жебе және нұсқау бағаға кіреді. Тек келіңіз.</p>
+  <div class="grid3">
+    <div class="card"><h3 data-ru="1 час">1 сағат</h3><div class="price">2 500 <small>₸</small></div><p data-ru="Одна дорожка, свой темп, инструктор рядом.">Бір жолақ, өз қарқыныңыз, нұсқаушы қасыңызда.</p><button class="btn ghost pick" data-t="0" data-ru="Выбрать">Таңдау</button></div>
+    <div class="card"><span class="best" data-ru="ВДВОЁМ">ЕКЕУЛЕП</span><h3 data-ru="1 час на двоих">Екі адамға 1 сағат</h3><div class="price">4 000 <small>₸</small></div><p data-ru="2 человека, 1 дорожка, 1 лук — идеально для свидания.">2 адам, 1 жолақ, 1 садақ — кездесуге тамаша.</p><button class="btn pick" data-t="1" data-ru="Выбрать">Таңдау</button></div>
+    <div class="card"><h3 data-ru="Абонемент">Абонемент</h3><div class="price">15 000 <small>₸</small></div><p data-ru="8 посещений · или 12 посещений за 20 000 ₸. Индивидуальные и групповые тренировки.">8 рет келу · немесе 12 рет келу 20 000 ₸. Жеке және топтық жаттығу.</p><button class="btn ghost pick" data-t="2" data-ru="Выбрать">Таңдау</button></div>
+  </div>
+  <p class="note" data-ru="Сломанная стрела — штраф 1 000 ₸. Цены в демо взяты из вашего прайса.">Жебе сынған жағдайда — 1 000 ₸ айыппұл.</p>
+</div></section>
+
+<section id="formats" style="padding-top:20px"><div class="wrap">
+  <div class="kicker" data-ru="Форматы">Форматтар</div>
+  <h2 class="serif" data-ru="Для любого повода">Кез келген жағдайға</h2>
+  <div class="grid3">
+    <div class="fmt"><img src="img/t3.webp" alt=""><div><h3 data-ru="С друзьями">Достармен</h3><p data-ru="Соревнуйтесь, кто ближе к центру мишени.">Нысанаға кім жақын — жарысыңыз.</p></div></div>
+    <div class="fmt"><img src="img/t10.webp" alt=""><div><h3>Bala Mergen</h3><p data-ru="Дети учатся концентрации и осанке через игру.">Балалар ойын арқылы зейін мен дұрыс тұруды үйренеді.</p></div></div>
+    <div class="fmt"><img src="img/t9.webp" alt=""><div><h3 data-ru="Тренировки">Жаттығулар</h3><p data-ru="Абонемент, техника и рост от занятия к занятию.">Абонемент, техника және сабақтан сабаққа даму.</p></div></div>
+    <div class="fmt"><img src="img/t4.webp" alt=""><div><h3 data-ru="День рождения">Туған күн</h3><p data-ru="Необычный праздник, который запомнят все гости.">Барлық қонақ есте сақтайтын ерекше мереке.</p></div></div>
+    <div class="fmt"><img src="img/t8.webp" alt=""><div><h3 data-ru="Корпоратив">Корпоратив</h3><p data-ru="Тимбилдинг с турниром по стрельбе для команды.">Командаға садақ ату турнирі бар тимбилдинг.</p></div></div>
+    <div class="fmt"><img src="img/t2.webp" alt=""><div><h3 data-ru="Свидание">Кездесу</h3><p data-ru="Час на двоих — 4 000 ₸. Красиво, необычно, смело.">Екеуге 1 сағат — 4 000 ₸. Әдемі, ерекше, батыл.</p></div></div>
+  </div>
+</div></section>
+
+<section id="book" style="padding-top:20px"><div class="wrap grid2">
+  <div>
+    <div class="kicker" data-ru="Онлайн-запись">Онлайн жазылу</div>
+    <h2 class="serif" data-ru="Посчитайте и запишитесь">Есептеп, жазылыңыз</h2>
+    <p class="sub" data-ru="Выберите тариф, время и количество человек — стоимость посчитается сразу, а заявка придёт администратору в WhatsApp.">Тарифті, уақытты және адам санын таңдаңыз — баға бірден есептеледі, өтінім әкімшіге WhatsApp-қа келеді.</p>
+    <img class="bowimg" src="img/bows.webp" alt="Садақтар" style="width:100%;border-radius:16px;border:1px solid var(--line);max-height:360px;object-fit:cover">
+  </div>
+  <div class="panel">
+    <label data-ru="Тариф">Тариф</label>
+    <div class="chips" id="tar"></div>
+    <div id="hrsBox"><label data-ru="Сколько часов">Неше сағат</label><div class="chips" id="hrs"></div></div>
+    <div id="pplBox"><label data-ru="Сколько человек">Неше адам</label><div class="chips" id="ppl"></div></div>
+    <div class="row2"><div><label data-ru="Дата">Күні</label><input type="date" id="date"></div><div><label data-ru="Время">Уақыты</label><select id="time"></select></div></div>
+    <label data-ru="Ваше имя">Атыңыз</label><input id="name" placeholder="Айгерім">
+    <div class="total"><div><small data-ru="Итого">Барлығы</small><b id="sum">2 500 ₸</b></div><a class="btn" id="go" target="_blank" rel="noopener" data-ru="Записаться в WhatsApp">WhatsApp-та жазылу</a></div>
+  </div>
+</div></section>
+
+<section id="cert" style="padding-top:20px"><div class="wrap grid2">
+  <div>
+    <div class="kicker" data-ru="Подарок">Сыйлық</div>
+    <h2 class="serif" data-ru="Подарочный сертификат">Сыйлық сертификаты</h2>
+    <p class="sub" data-ru="Лучший подарок на Новый год для того, у кого «всё есть». Впишите имя — сертификат соберётся на глазах.">«Бәрі бар» адамға Жаңа жылға ең жақсы сыйлық. Атын жазыңыз — сертификат көз алдыңызда жасалады.</p>
+    <label data-ru="Кому">Кімге</label><input id="cTo" value="Әлия" maxlength="22">
+    <label data-ru="Номинал">Номинал</label><div class="chips" id="cSum"></div>
+    <label data-ru="От кого">Кімнен</label><input id="cFrom" value="Нұрлан" maxlength="22">
+    <a class="btn" id="cGo" target="_blank" rel="noopener" style="margin-top:18px" data-ru="Заказать сертификат">Сертификатқа тапсырыс</a>
+  </div>
+  <div class="cert" id="card">
+    <div class="top"><div><div class="lbl" data-ru="Подарочный сертификат">Сыйлық сертификаты</div><div class="serif" style="font-size:22px;letter-spacing:.18em;color:var(--gold2)">MERGEN ARCHERY</div></div><div class="sum" id="pSum">4 000 ₸</div></div>
+    <div><div class="lbl" data-ru="Для">Кімге</div><div class="to serif" id="pTo">Әлия</div></div>
+    <div class="from" id="pFrom">Нұрланнан · Алматы</div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="kicker" data-ru="Атмосфера">Атмосфера</div>
+  <h2 class="serif" data-ru="Как это выглядит">Бізде қалай</h2>
+  <div class="gal"><img src="img/t0.webp" alt=""><img src="img/t7.webp" alt=""><img src="img/t11.webp" alt=""><img src="img/t5.webp" alt=""></div>
+</div></section>
+
+<section id="where" style="padding-top:20px"><div class="wrap info">
+  <img src="img/t1.webp" alt="Кіреберіс">
+  <div class="panel">
+    <div class="kicker" data-ru="Как добраться">Мекенжай</div>
+    <h2 class="serif" style="font-size:34px" data-ru="ул. Гоголя, 176">Гоголь көшесі, 176</h2>
+    <div class="hours">
+      <div><span data-ru="Пн, Ср, Сб, Вс">Дс, Ср, Сн, Жс</span><b>10:00 – 23:00</b></div>
+      <div><span data-ru="Вт, Чт">Сс, Бс</span><b>16:00 – 23:00</b></div>
+      <div><span data-ru="Пт">Жм</span><b>15:00 – 23:00</b></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn" href="https://2gis.kz/almaty/search/Mergen%20%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8F%20176" target="_blank" rel="noopener">2GIS</a>
+      <a class="btn ghost" href="https://www.instagram.com/mergen_club_/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <h2 class="serif" data-ru="Частые вопросы">Жиі қойылатын сұрақтар</h2>
+  <details><summary data-ru="Я ни разу не стрелял — получится?">Бұрын атып көрмедім — шыға ма?</summary><p data-ru="Да. Инструктор покажет стойку и натяжение, первый выстрел — уже через 10 минут.">Иә. Нұсқаушы тұру мен тартуды көрсетеді, алғашқы оқ 10 минутта.</p></details>
+  <details><summary data-ru="С какого возраста можно?">Неше жастан болады?</summary><p data-ru="Для детей есть Bala Mergen — детские луки и спокойный темп.">Балаларға Bala Mergen бар — балалар садағы және байсалды қарқын.</p></details>
+  <details><summary data-ru="Нужно ли своё снаряжение?">Өз жабдығым керек пе?</summary><p data-ru="Нет, луки и стрелы выдаём. Приходите в удобной одежде.">Жоқ, садақ пен жебені береміз. Ыңғайлы киіммен келіңіз.</p></details>
+  <details><summary data-ru="Можно закрыть зал на праздник?">Мерекеге залды жабуға бола ма?</summary><p data-ru="Да, для дня рождения или корпоратива — напишите нам в WhatsApp, подберём время.">Иә, туған күн не корпоративке — WhatsApp-қа жазыңыз, уақыт таңдаймыз.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>© Mergen Archery · Алматы, Гоголь 176</span><span>@mergen_club_</span></div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+var WA="77004312008",L="kz";
+var T=[{kz:"1 сағат",ru:"1 час",p:2500,mode:"h"},{kz:"Екеуге 1 сағат",ru:"1 час на двоих",p:4000,mode:"pair"},{kz:"Абонемент 8 рет",ru:"Абонемент 8 раз",p:15000,mode:"fix"},{kz:"Абонемент 12 рет",ru:"Абонемент 12 раз",p:20000,mode:"fix"}];
+var st={t:1,h:0,n:1,c:1},CS=[2500,4000,15000,20000];
+function f(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸"}
+function chips(id,arr,key,lab){var b=document.getElementById(id);b.innerHTML="";arr.forEach(function(v,i){var e=document.createElement("button");e.className="chip"+(st[key]==i?" on":"");e.textContent=lab(v);e.onclick=function(){st[key]=i;render()};b.appendChild(e)})}
+var times=[];for(var h=10;h<=22;h++)times.push((h<10?"0":"")+h+":00");
+var ts=document.getElementById("time");times.forEach(function(t){var o=document.createElement("option");o.textContent=t;ts.appendChild(o)});ts.value="19:00";
+var d=new Date();d.setDate(d.getDate()+1);document.getElementById("date").value=d.toISOString().slice(0,10);
+function price(){var t=T[st.t],h=st.h+1,n=[1,2,3,4,5,6,8,10][st.n];
+ if(t.mode=="fix")return t.p; if(t.mode=="pair")return t.p*h*Math.ceil(n/2); return t.p*h*n}
+function render(){
+ chips("tar",T,"t",function(v){return v[L]+" · "+f(v.p)});
+ chips("hrs",[1,2,3],"h",function(v){return v+(L=="kz"?" сағ":" ч")});
+ chips("ppl",[1,2,3,4,5,6,8,10],"n",function(v){return v+(L=="kz"?" адам":" чел")});
+ var fix=T[st.t].mode=="fix";document.getElementById("hrsBox").style.display=fix?"none":"";document.getElementById("pplBox").style.display=fix?"none":"";
+ var s=price();document.getElementById("sum").textContent=f(s);
+ var n=[1,2,3,4,5,6,8,10][st.n],nm=document.getElementById("name").value||"—";
+ var msg="Сәлеметсіз бе! Сайттан жазылу:\nТариф: "+T[st.t].kz+(fix?"":"\nСағат: "+(st.h+1)+"\nАдам саны: "+n)+"\nКүні: "+document.getElementById("date").value+" "+ts.value+"\nАты: "+nm+"\nСомасы: "+f(s);
+ document.getElementById("go").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+ chips("cSum",CS,"c",f);
+ var to=document.getElementById("cTo").value||"…",fr=document.getElementById("cFrom").value||"…";
+ document.getElementById("pTo").textContent=to;document.getElementById("pSum").textContent=f(CS[st.c]);
+ document.getElementById("pFrom").textContent=L=="kz"?fr+" атынан · Алматы":"от "+fr+" · Алматы";
+ document.getElementById("cGo").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Сәлеметсіз бе! Сыйлық сертификатын алғым келеді:\nКімге: "+to+"\nНоминал: "+f(CS[st.c])+"\nКімнен: "+fr);
+}
+["name","date","cTo","cFrom"].forEach(function(id){document.getElementById(id).oninput=render});ts.onchange=render;
+document.querySelectorAll(".pick").forEach(function(b){b.onclick=function(){st.t=+b.dataset.t;render();document.getElementById("book").scrollIntoView({behavior:"smooth"})}});
+document.getElementById("fab").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Сәлеметсіз бе! Сайттан жазып тұрмын.");
+var els=document.querySelectorAll("[data-ru],[data-ru-html]");els.forEach(function(e){e.dataset.kz=e.innerHTML});
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;document.querySelectorAll(".lang button").forEach(function(x){x.classList.toggle("on",x==b)});
+ els.forEach(function(e){e.innerHTML=L=="kz"?e.dataset.kz:(e.dataset.ruHtml||e.dataset.ru)});document.documentElement.lang=L=="kz"?"kk":"ru";render()}});
+render();
+</script>
+</body>
+</html>
