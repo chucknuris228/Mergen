@@ -2,7 +2,7 @@
 """Builds the multi-page Mergen site into docs/ from shared partials."""
 import os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
-V = "5"
+V = "6"
 
 PAGES = [  # file, kz, ru
     ("index.html", "Басты", "Главная"),
@@ -10,7 +10,7 @@ PAGES = [  # file, kz, ru
     ("gift.html", "Сертификат", "Сертификат"),
     ("visit.html", "Байланыс", "Контакты"),
 ]
-LOGO = '<img src="img/logo.webp" alt="Mergen" width="34" height="34">'
+LOGO = '<img src="img/mark.webp" alt="Mergen" width="44" height="28">'
 WA_SVG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
 
 
@@ -26,8 +26,8 @@ def head(title, desc, extra=""):
 <meta name="theme-color" content="#f1e7d4">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo180.png">
-<link rel="preload" href="fonts/lora-cyrillic-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-cyrillic-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v={V}">
 <link rel="stylesheet" href="assets/site.css?v={V}">
 {extra}</head>
@@ -76,7 +76,7 @@ def footer(scripts=""):
     cols = "".join(f'<a href="{f}" data-ru="{ru}">{kz}</a>' for f, kz, ru in PAGES)
     return f'''<footer><div class="wrap">
   <div class="cols">
-    <div><b>Mergen Archery</b><span data-ru="Клуб традиционной стрельбы из лука в Алматы.">Алматыдағы дәстүрлі садақ ату клубы.</span><br><br><span data-ru="Гоголя 176а · Яссауи 176">Гоголь 176а · Яссауи 176</span></div>
+    <div><img src="img/logo-gold.webp" alt="Mergen" width="120" height="96" style="width:120px;height:auto;margin-bottom:16px"><b>Mergen Archery</b><span data-ru="Клуб традиционной стрельбы из лука в Алматы.">Алматыдағы дәстүрлі садақ ату клубы.</span><br><br><span data-ru="Гоголя 176а · Яссауи 176">Гоголь 176а · Яссауи 176</span></div>
     <div><b data-ru="Страницы">Беттер</b>{cols}</div>
     <div><b data-ru="Связь">Байланыс</b><a data-wa="Сәлеметсіз бе! Сайттан жазып тұрмын.">WhatsApp</a><a href="https://www.instagram.com/mergen_club_/" target="_blank" rel="noopener">Instagram</a><a href="visit.html">2GIS</a></div>
     <div><b data-ru="Часы">Уақыт</b><span>10:00 – 23:00</span><br><span class="mono" style="font-size:11px" data-ru="Вт, Чт с 16:00 · Пт с 15:00">Сс, Бс 16:00-ден · Жм 15:00-ден</span></div>

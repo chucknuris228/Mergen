@@ -24,7 +24,8 @@ export const YC=20.35,R=11.5,ZA=1.7,TROT=1.0;
 const FACE=2.52;
 
 /* builds a renderer + scene with bow, arrow factory and target at x=TX */
-export async function makeWorld(canvas,TX){
+export async function makeWorld(canvas,TX,opt={}){
+  const trot=opt.trot??TROT;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -42,11 +43,9 @@ export async function makeWorld(canvas,TX){
   const face=new THREE.Mesh(new THREE.CircleGeometry(R*.985,72),new THREE.MeshStandardMaterial({map:faceTex(),roughness:.95,metalness:0}));face.rotation.y=-Math.PI/2;face.position.x=-FACE;target.add(face);
   const wood=new THREE.MeshStandardMaterial({color:0x6b4a2e,roughness:.9});
   [[1,1],[-1,1]].forEach(([s])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,30,1.1),wood);m.position.set(1.5,-10,s*5);m.rotation.x=s*.22;target.add(m)});
-  target.rotation.y=TROT;target.position.set(TX,YC,ZA-FACE*Math.sin(TROT));scene.add(target);
-  W.target=target;W.faceX=TX-FACE*Math.cos(TROT);
+  target.rotation.y=trot;target.position.set(TX,YC,ZA-FACE*Math.sin(trot));scene.add(target);
+  W.target=target;W.faceX=TX-FACE*Math.cos(trot);W.legs=target.children.slice(2);
 
-  /* ground shadow line */
-  const gl=new THREE.Mesh(new THREE.PlaneGeometry(TX+80,30),new THREE.ShadowMaterial({opacity:0}));gl.visible=false;scene.add(gl);
 
   const g=await loadGLB();const MM=mats();g.scene.updateMatrixWorld(true);
   const bow=new THREE.Group(),ap=[];W.bow=bow;scene.add(bow);
@@ -62,6 +61,7 @@ export async function makeWorld(canvas,TX){
   ap.forEach(([gg])=>gg.translate(-c.x,-bb.max.y,-c.z));
   /* arrow: nock at local origin, tip along +x after rotation.z=PI/2 */
   W.makeArrow=()=>{const a=new THREE.Group();ap.forEach(([gg,mm])=>a.add(new THREE.Mesh(gg,mm)));scene.add(a);return a};
+  W.placeByTip=(a,tx,ty,ang)=>{a.position.set(tx-W.AL*Math.cos(ang),ty-W.AL*Math.sin(ang),ZA);a.rotation.set(0,0,Math.PI/2+ang)};
   W.setString=d=>{const S=W.S;if(!S)return;const{p,idx,x0}=S;for(let k=0;k<idx.length;k++){const i=idx[k],w=Math.max(0,1-Math.abs(p.getY(i)-YC)/15.95);p.setX(i,x0[k]-d*w)}p.needsUpdate=true};
   return W;
 }
