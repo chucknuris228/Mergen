@@ -1,4 +1,4 @@
-import {makeWorld,THREE,YC,R,ZA} from './bow.js?v=6';
+import {makeWorld,THREE,YC,R,ZA} from './bow.js?v=7';
 
 const box=document.getElementById('g3'),cv=document.getElementById('g3cv'),msg=document.getElementById('gmsg');
 const $=i=>document.getElementById(i);

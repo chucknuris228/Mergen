@@ -2,7 +2,7 @@
 """Builds the multi-page Mergen site into docs/ from shared partials."""
 import os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
-V = "6"
+V = "7"
 
 PAGES = [  # file, kz, ru
     ("index.html", "Басты", "Главная"),

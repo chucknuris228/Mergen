@@ -1,4 +1,4 @@
-var WA="77004312008";
+var WA="77081118157";
 var L=(function(){try{var s=localStorage.getItem("ml");if(s)return s}catch(e){}
  var ls=(navigator.languages||[navigator.language||""]).map(function(x){return(x||"").toLowerCase()});
  return ls.some(function(x){return x.indexOf("kk")==0||x.indexOf("kz")==0})?"kz":"ru"})();
